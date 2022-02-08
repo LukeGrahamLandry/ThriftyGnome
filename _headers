@@ -1,5 +1,5 @@
 /
-    Cache-Control: no-cache
+    Cache-Control: no-store
 
 /comic/
-    Cache-Control: no-cache
+    Cache-Control: no-store

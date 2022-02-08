@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thrifty Gnome: $NAME</title>
 
+    <link rel="icon" type="image/png" href="/img/gnome-icon.png"/>
+
     <style>
         body {
             text-align: center;
@@ -29,7 +31,7 @@
             text-decoration: underline;
         }
 
-        img {
+        #comic {
             max-width: 600px;
             width: 100%;
         }
@@ -50,6 +52,12 @@
         nav a:hover {
             text-decoration: underline;
         }
+
+        nav img {
+            height: 2rem;
+            vertical-align: middle;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
@@ -57,18 +65,18 @@
     <nav>
         <a href="/comic/1"> &lt; </a>
         $PREV
-        <!-- <a href="#"> RANDOM </a> -->
+        <img src="/img/gnome-icon.png" alt="gnome icon" onclick="toggleShowArt()">
         $NEXT
         <a href="/"> &gt; </a>
     </nav> <br>
     
-    <img src="$SRC" alt="$NAME"> <br>
+    <img id="comic" src="$SRC" alt="$NAME"> <br>
     <b style="font-size: 1rem;">$NAME</b> <br> <br>
 
     <nav>
         <a href="/comic/1"> &lt; </a>
         $PREV
-        <!--  <a href="#"> RANDOM </a> -->
+        <img src="/img/gnome-icon.png" alt="gnome icon" onclick="toggleShowArt()">
         $NEXT
         <a href="/"> &gt; </a>
     </nav>
@@ -76,6 +84,22 @@
     <br> <br>
     <a href="https://www.instagram.com/thriftygnome/" style="color: black;"> Follow @thriftygnome on Instagram </a>
     
+    <script>
+        let showingArt = false;
+        let comicSRC = "$SRC";
+        let artSRC = "$artSRC";
 
+        function toggleShowArt(){
+            if (comicSRC[0] == "$" || artSRC[0] == "$") return;
+
+            showingArt = !showingArt;
+
+            if (showingArt){
+                document.getElementById("comic").src = artSRC;
+            } else {
+                document.getElementById("comic").src = comicSRC;
+            }
+        }
+    </script>
 </body>
 </html>

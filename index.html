@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thrifty Gnome</title>
+    <title>Thrifty Gnome: Charge Not Included </title>
+
+    <link rel="icon" type="image/png" href="/img/gnome-icon.png"/>
 
     <style>
         body {
             text-align: center;
-            background-color: rgb(65, 65, 65);
-            font-size: 2rem;
         }
 
         .link {
@@ -30,13 +30,76 @@
             border: 4px solid red;
             text-decoration: underline;
         }
+
+        #comic {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        nav a {
+            color: #0366d6;
+            text-decoration: none;
+            border: 2px solid black;
+            margin: 10px;
+            padding: 5px;
+            font-size: 1rem;
+        }
+
+        .dull {
+            color: #77797c;
+        }
+        
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        nav img {
+            height: 2rem;
+            vertical-align: middle;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
     <br>
-    <a href="https://www.instagram.com/thriftygnome/" class="link" style="font-size: 4rem; max-width: 750px"> Follow on Instagram </a>
-    <br><br>
-    <a href="https://www.dropbox.com/s/6ixw0rcskh7gejx/Comic.pdf?dl=0" class="link"> All Comics (pdf) </a>
-    <a href="https://www.dropbox.com/s/6hyaa5k3v7dckw2/Draw.pdf?dl=0" class="link"> All Gnomes (pdf) </a>
+    <nav>
+        <a href="/comic/1"> &lt; </a>
+        <a href="/comic/4"> PREV </a>
+        <img src="/img/gnome-icon.png" alt="gnome icon" onclick="toggleShowArt()">
+        <a href="#" class="dull"> NEXT </a>
+        <a href="/"> &gt; </a>
+    </nav> <br>
+    
+    <img id="comic" src="/img/comic/5-charge-not-included.png" alt="Charge Not Included "> <br>
+    <b style="font-size: 1rem;">Charge Not Included </b> <br> <br>
+
+    <nav>
+        <a href="/comic/1"> &lt; </a>
+        <a href="/comic/4"> PREV </a>
+        <img src="/img/gnome-icon.png" alt="gnome icon" onclick="toggleShowArt()">
+        <a href="#" class="dull"> NEXT </a>
+        <a href="/"> &gt; </a>
+    </nav>
+
+    <br> <br>
+    <a href="https://www.instagram.com/thriftygnome/" style="color: black;"> Follow @thriftygnome on Instagram </a>
+    
+    <script>
+        let showingArt = false;
+        let comicSRC = "/img/comic/5-charge-not-included.png";
+        let artSRC = "/img/art/5-charged.png";
+
+        function toggleShowArt(){
+            if (comicSRC[0] == "$" || artSRC[0] == "$") return;
+
+            showingArt = !showingArt;
+
+            if (showingArt){
+                document.getElementById("comic").src = artSRC;
+            } else {
+                document.getElementById("comic").src = comicSRC;
+            }
+        }
+    </script>
 </body>
 </html>

@@ -6,6 +6,7 @@ CONFIG = {
     "gallary": [
         {
             "source": "img/comic",
+            "secondary": "img/art",
             "target": "comic",
         }
     ]
@@ -13,6 +14,7 @@ CONFIG = {
 
 def buildComicPages():
     def file_sorter(name):
+        name = ".".join(name.split(".")[:-1])
         number = name.split("-")[0]
         try:
             return int(number)
@@ -28,19 +30,23 @@ def buildComicPages():
 
         content_files = [f for f in listdir(info["source"]) if file_sorter(f) > 0]
         content_files.sort(key=file_sorter)
-        print(content_files)
+        art_content_files = [f for f in listdir(info["secondary"]) if file_sorter(f) > 0]
+        art_content_files.sort(key=file_sorter)
 
         for img_filename in content_files:
             number = file_sorter(img_filename)
             if not ".png" in img_filename:
                 continue
+
+            art_img_filename = art_content_files[number - 1]
+            print(img_filename, art_img_filename)
             
             name = ".".join(img_filename.split(".")[:-1])  # 1-the-thing
             displayName = ""                           # The Thing
             for part in name.split("-")[1:]:
                 displayName += part[0].upper() + part[1:] + " "
 
-            full_html = template_html.replace("$SRC", "/img/comic/" + img_filename).replace("$NAME", displayName)
+            full_html = template_html.replace("$SRC", "/img/comic/" + img_filename).replace("$NAME", displayName).replace("$artSRC", "/img/art/" + art_img_filename)
 
             if number == 1:
                 full_html = full_html.replace("$PREV", '<a href="#" class="dull"> PREV </a>')

@@ -5,10 +5,9 @@
     }
     let encoded = JSON.stringify(data);
 
-    let target = "/analytics";
+    let target = "/api/analytics";
     let request = new XMLHttpRequest();
     request.open("POST", target, true);
-    n.setRequestHeader("Content-Type", "application/json");
-    n.setRequestHeader("Accept", "application/json");
-    n.send(encoded);
+    request.setRequestHeader("Content-Type", "application/json");
+    request.send(encoded);
 }();

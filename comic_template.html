@@ -36,6 +36,10 @@
             width: 100%;
         }
 
+        a {
+            color: black;
+        }
+
         nav a {
             color: #0366d6;
             text-decoration: none;
@@ -58,17 +62,31 @@
             vertical-align: middle;
             cursor: pointer;
         }
+
+        .icons img {
+            width: 4rem;
+        }
+
+        .icons a {
+            margin-left: 15px;
+            margin-right: 15px;
+            text-decoration: none;
+        }
+
+        #footer a {
+            margin: 10px;
+        }
     </style>
 </head>
 <body>
-    <br>
     <nav>
         <a href="/comic/1"> &lt; </a>
         $PREV
-        <img src="/img/gnome-icon.png" alt="gnome icon" onclick="toggleShowArt()">
+        <img src="/img/icon/gnome.png" name="click to show art" alt="gnome icon" onclick="toggleShowArt()">
+        <!-- random, darkmode -->
         $NEXT
         <a href="/"> &gt; </a>
-    </nav> <br>
+    </nav>
     
     <img id="comic" src="$SRC" alt="$NAME"> <br>
     <b style="font-size: 1rem;">$NAME</b> <br> <br>
@@ -76,13 +94,29 @@
     <nav>
         <a href="/comic/1"> &lt; </a>
         $PREV
-        <img src="/img/gnome-icon.png" alt="gnome icon" onclick="toggleShowArt()">
+        <img src="/img/icon/gnome.png" name="click to show art" alt="gnome icon" onclick="toggleShowArt()">
+        <!-- random, darkmode -->
         $NEXT
         <a href="/"> &gt; </a>
     </nav>
 
-    <br> <br>
-    <a href="https://www.instagram.com/thriftygnome/" style="color: black;"> Follow @thriftygnome on Instagram </a>
+    <br>
+    <div class="icons">
+        <a href="https://www.instagram.com/thriftygnome/">
+            <img src="/img/icon/instagram.png" title="follow @thriftygnome on instagram" alt="follow on instagram">
+        </a>
+        <!-- discord, patreon -->
+        <a href="/email">
+            <img src="/img/icon/email.png" title="join the weekly email list" alt="join email list">
+        </a>
+    </div>
+
+    thriftygnome is updated daily, come back tommorow :) <br> 
+
+    <div id="footer">
+        <a href="/about"> about </a> <a href="mailto:contact@thriftygnome.com"> contact </a>
+    </div>
+    
     
     <script>
         let showingArt = false;
@@ -101,5 +135,7 @@
             }
         }
     </script>
+
+    <script src="/watch.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thrifty Gnome Newsletter</title>
+
+    <style>
+        #footer a {
+            color: black;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body style="text-align: center;">
+    <br>
+    <div style="text-align: left; display: inline-block;">
+        Join the email list to be notified weekly of new Thrifty Gnome comics. <br> <br>
+        <form
+            action="https://buttondown.email/api/emails/embed-subscribe/thriftygnome"
+            method="post"
+            target="popupwindow"
+            onsubmit="window.open('https://buttondown.email/thriftygnome', 'popupwindow')"
+            class="embeddable-buttondown-form"
+        >
+            <label for="bd-email">Enter your email:</label> <br>
+            <input type="email" name="email" id="bd-email" />
+            <input type="submit" value="Subscribe" />
+        </form>
+        or, use the <a href="https://buttondown.email/thriftygnome/rss" style="color: black;"> RSS feed </a>
+        
+        <br><br> <br>
+        <div id="footer">
+            <a href="/about"> about </a> <a href="mailto:contact@thriftygnome.com"> contact </a>
+        </div>
+    </div>
+
+    <script src="/watch.js" defer></script>
+</body>
+</html>

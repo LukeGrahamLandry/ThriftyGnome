@@ -3,3 +3,6 @@
 
 /comic/
     Cache-Control: no-store
+
+/comic/list
+    Cache-Control: no-store

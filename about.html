@@ -25,7 +25,21 @@
         li {
             margin-bottom: 5px;
         }
+
+        #footer a {
+            margin: 10px;
+        }
     </style>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BY0LNEKMQ3"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-BY0LNEKMQ3');
+    </script>
 </head>
 <body>
     <div class="content">
@@ -48,7 +62,7 @@
                 any feedback on the comics / site is encouraged :) 
                 <ul>
                     <li>
-                        send an email to <a href="mailto:contact@thriftygnome.com"> contact@thriftygnome.com </a>
+                        send an email to <a href="mailto:contact@thriftygnome.com" target="_blank"> contact@thriftygnome.com </a>
                     </li>
                     <!--
                     <li>
@@ -63,13 +77,13 @@
             <h2> get notified of new comics </h2>
             <ul>
                 <li> 
-                    <a href="https://www.instagram.com/thriftygnome/"> follow @thriftygnome on instagram </a>
+                    <a href="https://www.instagram.com/thriftygnome/" target="_blank"> follow @thriftygnome on instagram </a>
                 </li>
                 <li> 
-                    <a href="/email"> join the email list (sent weekly) </a>
+                    <a href="/email" target="_blank"> join the email list (sent weekly) </a>
                 </li>
                 <li>
-                    <a href="https://buttondown.email/thriftygnome/rss"> use the rss feed </a>
+                    <a href="https://buttondown.email/thriftygnome/rss" target="_blank"> use the rss feed </a>
                 </li>
             </ul>
         </div>
@@ -91,15 +105,30 @@
         <div>
             <h2> license </h2>
             <p>
-                these comics and art are licensed under the <a href="https://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial license </a>. 
+                these comics and art are licensed under the <a href="https://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial license</a>. 
                 this means you're free to copy and share but not to sell. make sure to credit <a href="https://thriftygnome.com">thriftygnome.com</a> 
             </p>
+        </div>
+
+        <div>
+            <h2> all comics </h2>
+            <ul>
+                <li> 
+                    <a href="/comic/list"> list of comics </a>
+                </li>
+                <li> 
+                    <a href="/comic/gallary"> all comics on one page </a>
+                </li>
+            </ul>
         </div>
     </div>
 
     <br> <br>
-    <a href="/">comics</a>
-
+    <div id="footer">
+        <a href="/about"> about </a> 
+        <a href="mailto:contact@thriftygnome.com" target="_blank"> contact </a> 
+        <a href="/"> latest comic </a>
+    </div>
     <script src="/watch.js" defer></script>
 </body>
 </html>

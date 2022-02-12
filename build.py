@@ -29,6 +29,7 @@ def buildComicPages():
             mkdir(info["target"])
 
         list_html = ""
+        gallary_html = ""
 
         content_files = [f for f in listdir(info["source"]) if file_sorter(f) > 0]
         content_files.sort(key=file_sorter)
@@ -49,7 +50,8 @@ def buildComicPages():
                 displayName += part[0].upper() + part[1:] + " "
 
             full_html = template_html.replace("$SRC", "/img/comic/" + img_filename).replace("$NAME", displayName).replace("$artSRC", "/img/art/" + art_img_filename)
-            list_html += '<a href="/comic/{0}">{0}. {1}</a>'.format(number, displayName)
+            list_html += '<a href="/comic/{0}">{0}. {1}</a> \n'.format(number, displayName)
+            gallary_html += '<a href="/comic/{0}"><img src="/img/comic/{1}" title="{2}" alt="{2}(comic)"></a> \n'.format(number, img_filename, displayName)
 
             if number == 1:
                 full_html = full_html.replace("$PREV", '<a href="#" class="dull"> PREV </a>')
@@ -74,6 +76,11 @@ def buildComicPages():
         full_list = list_template_html.replace("$LIST", list_html)
         with open(info["target"] + "/list.html", "w") as f:
             f.write(full_list)
+        with open("gallary_template.html", "r") as f:
+            gallary_template_html = "".join(f.readlines())
+        full_gallary = gallary_template_html.replace("$LIST", gallary_html)
+        with open(info["target"] + "/gallary.html", "w") as f:
+            f.write(full_gallary)
 
 buildComicPages()
 # python3 build.py

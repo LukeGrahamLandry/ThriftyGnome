@@ -6,3 +6,6 @@
 
 /comic/list
     Cache-Control: no-store
+
+/comic/gallary
+    Cache-Control: no-store

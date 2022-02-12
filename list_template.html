@@ -20,12 +20,32 @@
         }
 
         #index a {
-            padding-bottom: 10px;
+            padding-bottom: 5px;
+            padding-top: 5px;
             display: block;
             color: black;
         }
-        
+
+        .icons img {
+            width: 4rem;
+        }
+
+        .icons a {
+            margin-left: 15px;
+            margin-right: 15px;
+            text-decoration: none;
+        }
     </style>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BY0LNEKMQ3"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-BY0LNEKMQ3');
+    </script>
 </head>
 <body style="text-align: center;">
     <div id="index">
@@ -34,19 +54,21 @@
     </div>
     <br> <br> <br>
     <div class="icons">
-        <a href="https://www.instagram.com/thriftygnome/">
-            <img src="/img/icon/instagram.png" title="follow @thriftygnome on instagram" alt="follow on instagram">
+        <a href="https://www.instagram.com/thriftygnome/" target="_blank">
+            <img src="/img/icon/instagram.png" title="follow @thriftygnome on instagram" alt="follow on instagram" target="_blank">
         </a>
         <!-- discord, patreon -->
         <a href="/email">
-            <img src="/img/icon/email.png" title="join the weekly email list" alt="join email list">
+            <img src="/img/icon/email.png" title="join the weekly email list" alt="join email list" target="_blank">
         </a>
     </div>
 
-    thriftygnome is updated daily, come back tomorrow :) <br> 
+    thrifty gnome is updated daily, come back tomorrow :) <br> 
     <br>
     <div id="footer">
-        <a href="/about"> about </a> <a href="mailto:contact@thriftygnome.com"> contact </a> <a href="/">comics</a>
+        <a href="/about"> about </a> 
+        <a href="mailto:contact@thriftygnome.com" target="_blank"> contact </a> 
+        <a href="/"> latest comic </a>
     </div>
 
     <script src="/watch.js" defer></script>

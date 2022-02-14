@@ -21,7 +21,7 @@ def buildComicPages():
         except:
             return -1
 
-    with open("comic_template.html", "r") as f:
+    with open("template/comic.html", "r") as f:
         template_html = "".join(f.readlines())
 
     for info in CONFIG["gallary"]:
@@ -49,34 +49,34 @@ def buildComicPages():
             for part in name.split("-")[1:]:
                 displayName += part[0].upper() + part[1:] + " "
 
-            full_html = template_html.replace("$SRC", "/img/comic/" + img_filename).replace("$NAME", displayName).replace("$artSRC", "/img/art/" + art_img_filename)
-            list_html += '<a href="/comic/{0}">{0}. {1}</a> \n'.format(number, displayName)
-            gallary_html += '<a href="/comic/{0}"><img src="/img/comic/{1}" title="{2}" alt="{2}(comic)"></a> \n'.format(number, img_filename, displayName)
+            full_html = template_html.replace("$NAME", displayName).replace("$SRC", "/{}/{}".format(info["source"], img_filename)).replace("$artSRC", "/{}/{}".format(info["secondary"], art_img_filename))
+            list_html += '<a href="/{2}/{0}">{0}. {1}</a> \n'.format(number, displayName, info["target"])
+            gallary_html += '<a href="/{3}/{0}"><img src="/{4}/{1}" title="{2}" alt="{2}(comic)"></a> \n'.format(number, img_filename, displayName, info["target"], info["source"])
 
             if number == 1:
                 full_html = full_html.replace("$PREV", '<a href="#" class="dull"> PREV </a>')
             else:
-                full_html = full_html.replace("$PREV", '<a href="/comic/{}"> PREV </a>'.format(number - 1))
+                full_html = full_html.replace("$PREV", '<a href="/{}/{}"> PREV </a>'.format(info["target"], number - 1))
             
             if number == len(content_files):
                 full_html = full_html.replace("$NEXT", '<a href="#" class="dull"> NEXT </a>')
             else:
-                full_html = full_html.replace("$NEXT", '<a href="/comic/{}"> NEXT </a>'.format(number + 1))                
+                full_html = full_html.replace("$NEXT", '<a href="/{}/{}"> NEXT </a>'.format(info["target"], number + 1))                
 
             target_path = info["target"] + "/" + str(number) + ".html"
             with open(target_path, "w") as f:
                 f.write(full_html)
 
             if number == len(content_files):
-                shutil.copy(target_path, "comic/index.html")
+                shutil.copy(target_path, info["target"] + "/index.html")
                 shutil.copy(target_path, "index.html")
         
-        with open("list_template.html", "r") as f:
+        with open("template/list.html", "r") as f:
             list_template_html = "".join(f.readlines())
         full_list = list_template_html.replace("$LIST", list_html)
         with open(info["target"] + "/list.html", "w") as f:
             f.write(full_list)
-        with open("gallary_template.html", "r") as f:
+        with open("template/gallary.html", "r") as f:
             gallary_template_html = "".join(f.readlines())
         full_gallary = gallary_template_html.replace("$LIST", gallary_html)
         with open(info["target"] + "/gallary.html", "w") as f:

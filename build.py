@@ -8,6 +8,7 @@ CONFIG = {
             "source": "img/comic",
             "secondary": "img/art",
             "target": "comic",
+            "captions": "data/captions.txt"
         }
     ]
 }
@@ -27,6 +28,8 @@ def buildComicPages():
     for info in CONFIG["gallary"]:
         if not isdir(info["target"]):
             mkdir(info["target"])
+
+        captions_file = open(info["captions"], "r")
 
         list_html = ""
         gallary_html = ""
@@ -49,7 +52,10 @@ def buildComicPages():
             for part in name.split("-")[1:]:
                 displayName += part[0].upper() + part[1:] + " "
 
-            full_html = template_html.replace("$NAME", displayName).replace("$SRC", "/{}/{}".format(info["source"], img_filename)).replace("$artSRC", "/{}/{}".format(info["secondary"], art_img_filename))
+            full_html = template_html.replace("$NAME", displayName) \
+                                    .replace("$SRC", "/{}/{}".format(info["source"], img_filename)) \
+                                    .replace("$artSRC", "/{}/{}".format(info["secondary"], art_img_filename)) \
+                                    .replace("$CAPTION", captions_file.readline().rstrip())
             list_html += '<a href="/{2}/{0}">{0}. {1}</a> \n'.format(number, displayName, info["target"])
             gallary_html += '<a href="/{3}/{0}"><img src="/{4}/{1}" title="{2}" alt="{2}(comic)"></a> \n'.format(number, img_filename, displayName, info["target"], info["source"])
 
@@ -71,6 +77,8 @@ def buildComicPages():
                 shutil.copy(target_path, info["target"] + "/index.html")
                 shutil.copy(target_path, "index.html")
         
+        captions_file.close()
+        
         with open("template/list.html", "r") as f:
             list_template_html = "".join(f.readlines())
         full_list = list_template_html.replace("$LIST", list_html)
@@ -81,6 +89,8 @@ def buildComicPages():
         full_gallary = gallary_template_html.replace("$LIST", gallary_html)
         with open(info["target"] + "/gallary.html", "w") as f:
             f.write(full_gallary)
+        
+
 
 buildComicPages()
 # python3 build.py

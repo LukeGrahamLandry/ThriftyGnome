@@ -40,6 +40,8 @@ def buildComicPages():
         art_content_files.sort(key=file_sorter)
 
         for img_filename in content_files:
+            caption_text = captions_file.readline().rstrip()
+
             number = file_sorter(img_filename)
             if not ".png" in img_filename:
                 continue
@@ -55,9 +57,9 @@ def buildComicPages():
             full_html = template_html.replace("$NAME", displayName) \
                                     .replace("$SRC", "/{}/{}".format(info["source"], img_filename)) \
                                     .replace("$artSRC", "/{}/{}".format(info["secondary"], art_img_filename)) \
-                                    .replace("$CAPTION", captions_file.readline().rstrip())
+                                    .replace("$CAPTION", caption_text)
             list_html += '<a href="/{2}/{0}">{0}. {1}</a> \n'.format(number, displayName, info["target"])
-            gallary_html += '<a href="/{3}/{0}"><img src="/{4}/{1}" title="{2}" alt="{2}(comic)"></a> \n'.format(number, img_filename, displayName, info["target"], info["source"])
+            gallary_html += '<a href="/{3}/{0}"><img src="/{4}/{1}" title="{2} - {5}" alt="{2}(comic)"></a> \n'.format(number, img_filename, displayName, info["target"], info["source"], caption_text)
 
             if number == 1:
                 full_html = full_html.replace("$PREV", '<a href="#" class="dull"> PREV </a>')

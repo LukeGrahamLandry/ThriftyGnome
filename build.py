@@ -43,7 +43,7 @@ def buildComicPages():
             caption_text = captions_file.readline().rstrip()
 
             number = file_sorter(img_filename)
-            if not ".png" in img_filename:
+            if not (".png" in img_filename or ".jpg" in img_filename or ".jpeg" in img_filename):
                 continue
 
             art_img_filename = art_content_files[number - 1]

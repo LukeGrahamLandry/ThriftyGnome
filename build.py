@@ -36,8 +36,10 @@ def buildComicPages():
 
         content_files = [f for f in listdir(info["source"]) if file_sorter(f) > 0]
         content_files.sort(key=file_sorter)
-        art_content_files = [f for f in listdir(info["secondary"]) if file_sorter(f) > 0]
-        art_content_files.sort(key=file_sorter)
+        art_content_files = {}
+        for extraimg in listdir(info["secondary"]):
+            if file_sorter(extraimg) > 0:
+                art_content_files[file_sorter(extraimg)] = extraimg
 
         for img_filename in content_files:
             caption_text = captions_file.readline().rstrip()
@@ -46,7 +48,9 @@ def buildComicPages():
             if not (".png" in img_filename or ".jpg" in img_filename or ".jpeg" in img_filename):
                 continue
 
-            art_img_filename = art_content_files[number - 1]
+            art_img_filename = "$artSRC"
+            if number-1 in art_content_files:
+                art_img_filename = art_content_files[number - 1]
             print(img_filename, art_img_filename)
             
             name = ".".join(img_filename.split(".")[:-1])  # 1-the-thing
@@ -54,7 +58,12 @@ def buildComicPages():
             for part in name.split("-")[1:]:
                 displayName += part[0].upper() + part[1:] + " "
 
-            full_html = template_html.replace("$NAME", displayName) \
+            meta_html = """
+                <titile> Thrifty Gnome: $NAME </title>
+                <link rel="canonical" href="https://puns.lukegrahamlandry.ca/comic/$NUMBER">
+            """.replace("$NAME", displayName).replace("$NUMBER", number)
+
+            full_html = template_html.replace("$META", meta_html) \
                                     .replace("$SRC", "/{}/{}".format(info["source"], img_filename)) \
                                     .replace("$artSRC", "/{}/{}".format(info["secondary"], art_img_filename)) \
                                     .replace("$CAPTION", caption_text)

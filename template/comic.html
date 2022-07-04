@@ -132,7 +132,7 @@
         let artSRC = "$artSRC";
 
         function toggleShowArt(){
-            if (comicSRC[0] == "$" || artSRC[0] == "$") return;
+            if (comicSRC.includes("$") || artSRC.includes("$")) return;
 
             showingArt = !showingArt;
 

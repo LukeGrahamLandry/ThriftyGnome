@@ -61,7 +61,7 @@ def buildComicPages():
             meta_html = """
                 <titile> Thrifty Gnome: $NAME </title>
                 <link rel="canonical" href="https://puns.lukegrahamlandry.ca/comic/$NUMBER">
-            """.replace("$NAME", displayName).replace("$NUMBER", number)
+            """.replace("$NAME", displayName).replace("$NUMBER", str(number))
 
             full_html = template_html.replace("$META", meta_html) \
                                     .replace("$SRC", "/{}/{}".format(info["source"], img_filename)) \

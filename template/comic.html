@@ -92,19 +92,20 @@
         let artSRC = "$artSRC";
 
         function toggleShowArt(){
-            if (comicSRC.includes("$") || artSRC.includes("$")) return;
-
             showingArt = !showingArt;
-
-            if (showingArt){
-                document.getElementById("comic").src = artSRC;
-            } else {
-                document.getElementById("comic").src = comicSRC;
+            let src = showingArt ? artSRC : comicSRC;
+            if (src.includes("$")) src = "../img/icon/404.svg";
+            document.getElementById("comic").src = src;
+            
+            for (let nav of document.getElementsByTagName("nav")) {
+                for (let it of nav.getElementsByTagName("img")) {
+                    it.style.filter = `invert(${showingArt ? 1 : 0 })`;
+                }
             }
         }
 
         let shouldAutoToggle = new URLSearchParams(window.location.search).get("art");
-        if (shouldAutoToggle){
+        if (shouldAutoToggle !== null && shouldAutoToggle !== "0" && shouldAutoToggle !== "false") {
             toggleShowArt();
 
             // nav links keep query

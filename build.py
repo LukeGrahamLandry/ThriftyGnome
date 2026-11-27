@@ -8,6 +8,7 @@ CONFIG = {
             "source": "img/comic",
             "secondary": "img/art",
             "target": "comic",
+            "date": "data/date.txt",
             "captions": "data/captions.txt"
         }
     ]
@@ -30,6 +31,7 @@ def buildComicPages():
             mkdir(info["target"])
 
         captions_file = open(info["captions"], "r")
+        date_file = open(info["date"], "r")
 
         list_html = ""
         gallary_html = ""
@@ -43,14 +45,15 @@ def buildComicPages():
 
         for img_filename in content_files:
             caption_text = captions_file.readline().rstrip()
+            date_text = date_file.readline().rstrip()
 
             number = file_sorter(img_filename)
             if not (".png" in img_filename or ".jpg" in img_filename or ".jpeg" in img_filename):
                 continue
 
             art_img_filename = "$artSRC"
-            if number-1 in art_content_files:
-                art_img_filename = art_content_files[number - 1]
+            if number in art_content_files:
+                art_img_filename = art_content_files[number]
             print(img_filename, art_img_filename)
             
             name = ".".join(img_filename.split(".")[:-1])  # 1-the-thing
@@ -68,8 +71,8 @@ def buildComicPages():
                                     .replace("$artSRC", "/{}/{}".format(info["secondary"], art_img_filename)) \
                                     .replace("$CAPTION", caption_text) \
                                     .replace("$NAME", displayName)
-            list_html += '<a href="/{2}/{0}">{0}. {1}</a> \n'.format(number, displayName, info["target"])
-            gallary_html += '<a href="/{3}/{0}"><img src="/{4}/{1}" title="{2} - {5}" alt="{2}(comic)"></a> \n'.format(number, img_filename, displayName, info["target"], info["source"], caption_text)
+            list_html += '<a href="/{2}/{0}">{0}. {1} ({3})</a>\n'.format(number, displayName, info["target"], date_text)
+            gallary_html += '<a href="/{3}/{0}"><img src="/{4}/{1}" title="{6}: {2} - {5}" alt="{2}(comic)"></a> \n'.format(number, img_filename, displayName, info["target"], info["source"], caption_text, date_text)
 
             if number == 1:
                 full_html = full_html.replace("$PREV", '<a href="#" class="dull"> PREV </a>')
@@ -90,6 +93,7 @@ def buildComicPages():
                 shutil.copy(target_path, "index.html")
         
         captions_file.close()
+        date_file.close()
         
         with open("template/list.html", "r") as f:
             list_template_html = "".join(f.readlines())

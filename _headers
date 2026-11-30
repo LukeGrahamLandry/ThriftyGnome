@@ -7,5 +7,5 @@
 /comic/list
     Cache-Control: no-store
 
-/comic/gallary
+/comic/gallery
     Cache-Control: no-store

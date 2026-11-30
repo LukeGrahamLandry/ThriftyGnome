@@ -100,10 +100,10 @@ def buildComicPages():
         full_list = list_template_html.replace("$LIST", list_html)
         with open(info["target"] + "/list.html", "w") as f:
             f.write(full_list)
-        with open("template/gallary.html", "r") as f:
+        with open("template/gallery.html", "r") as f:
             gallary_template_html = "".join(f.readlines())
         full_gallary = gallary_template_html.replace("$LIST", gallary_html)
-        with open(info["target"] + "/gallary.html", "w") as f:
+        with open(info["target"] + "/gallery.html", "w") as f:
             f.write(full_gallary)
         
 

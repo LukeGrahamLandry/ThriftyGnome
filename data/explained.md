@@ -55,7 +55,7 @@ number. title
     - a distressing caricature of Thomas the Tank Engine captioned with an intimidating lyric from Santa Claus is Coming to Town impling that the scary train creature is watching you at all times 
 13. Dark Ages
     - night time is dark and english is confusing so knight is pronounced the same way
-    - comparison to k-nights storming a castle. k-day is like the opposite and there was that thing where Americans "stormed the capitol" for the Donald
+    - comparison to k-nights storming a castle. k-day is like the opposite and there was that thing where morons "stormed the capitol" for the Donald
     - 
 14. Balloon
     - a hot air balloon ride would inspirie happiness, optimism, or hope but also physically lifts the passanger up

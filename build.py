@@ -1,17 +1,11 @@
-from os import listdir, mkdir
-from os.path import isfile, join, isdir
-import json, shutil
+import os, shutil
 
 CONFIG = {
-    "gallary": [
-        {
             "source": "img/comic",
             "secondary": "img/art",
             "target": "comic",
             "date": "data/date.txt",
             "captions": "data/captions.txt"
-        }
-    ]
 }
 
 def buildComicPages():
@@ -24,32 +18,36 @@ def buildComicPages():
             return -1
 
     with open("template/comic.html", "r") as f:
-        template_html = "".join(f.readlines())
+        template_html = f.read()
 
-    for info in CONFIG["gallary"]:
-        if not isdir(info["target"]):
-            mkdir(info["target"])
+    info = CONFIG
+    if True:
+        if not os.path.isdir(info["target"]):
+            os.mkdir(info["target"])
 
-        captions_file = open(info["captions"], "r")
-        date_file = open(info["date"], "r")
+        with open(info["captions"], "r") as f:
+            captions_file = f.readlines()
+        with open(info["date"], "r") as f:
+            date_file = f.readlines()
 
         list_html = ""
         gallary_html = ""
 
-        content_files = [f for f in listdir(info["source"]) if file_sorter(f) > 0]
+        content_files = [f for f in os.listdir(info["source"]) if file_sorter(f) > 0]
         content_files.sort(key=file_sorter)
         art_content_files = {}
-        for extraimg in listdir(info["secondary"]):
+        for extraimg in os.listdir(info["secondary"]):
             if file_sorter(extraimg) > 0:
                 art_content_files[file_sorter(extraimg)] = extraimg
 
         for img_filename in content_files:
-            caption_text = captions_file.readline().rstrip()
-            date_text = date_file.readline().rstrip()
-
-            number = file_sorter(img_filename)
             if not (".png" in img_filename or ".jpg" in img_filename or ".jpeg" in img_filename):
                 continue
+            number = file_sorter(img_filename)
+            if number <= 0:
+                continue
+            caption_text = captions_file[number-1].rstrip() if number <= len(captions_file) else ""
+            date_text = date_file[number-1].rstrip() if number <= len(date_file) else ""
 
             art_img_filename = "$artSRC"
             if number in art_content_files:
@@ -92,22 +90,16 @@ def buildComicPages():
                 shutil.copy(target_path, info["target"] + "/index.html")
                 shutil.copy(target_path, "index.html")
         
-        captions_file.close()
-        date_file.close()
-        
         with open("template/list.html", "r") as f:
-            list_template_html = "".join(f.readlines())
+            list_template_html = f.read()
         full_list = list_template_html.replace("$LIST", list_html)
         with open(info["target"] + "/list.html", "w") as f:
             f.write(full_list)
         with open("template/gallery.html", "r") as f:
-            gallary_template_html = "".join(f.readlines())
+            gallary_template_html = f.read()
         full_gallary = gallary_template_html.replace("$LIST", gallary_html)
         with open(info["target"] + "/gallery.html", "w") as f:
             f.write(full_gallary)
-        
 
 
 buildComicPages()
-# python3 build.py
-# PYTHON_VERSION 3.7

@@ -75,14 +75,14 @@ def buildComicPages():
             gallary_html += '<a href="/{3}/{0}"><img src="/{4}/{1}" title="{6}: {2} - {5}" alt="{2}(comic)"></a> \n'.format(number, img_filename, displayName, info["target"], info["source"], caption_text, date_text)
 
             if number == 1:
-                full_html = full_html.replace("$PREV", '<a href="#" class="dull"> PREV </a>')
+                full_html = full_html.replace("$PREV", '<a href="#" class="dull">←</a>')
             else:
-                full_html = full_html.replace("$PREV", '<a href="/{}/{}"> PREV </a>'.format(info["target"], number - 1))
+                full_html = full_html.replace("$PREV", '<a href="/{}/{}">←</a>'.format(info["target"], number - 1))
             
             if number == len(content_files):
-                full_html = full_html.replace("$NEXT", '<a href="#" class="dull"> NEXT </a>')
+                full_html = full_html.replace("$NEXT", '<a href="#" class="dull">→</a>')
             else:
-                full_html = full_html.replace("$NEXT", '<a href="/{}/{}"> NEXT </a>'.format(info["target"], number + 1))                
+                full_html = full_html.replace("$NEXT", '<a href="/{}/{}">→</a>'.format(info["target"], number + 1))                
 
             target_path = info["target"] + "/" + str(number) + ".html"
             with open(target_path, "w") as f:

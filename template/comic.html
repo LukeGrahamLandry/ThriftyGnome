@@ -4,7 +4,7 @@
     $META
 
     <link rel="icon" type="image/png" href="/img/gnome-icon.png"/>
-
+    <meta charset="UTF-8">
     <style>
         body {
             text-align: center;
@@ -44,31 +44,20 @@
         
         #footer a {
             color: black;
-            margin-right: 20px;
+            margin: 10px;
         }
     </style>
 </head>
 <body>
     <nav>
-        <a href="/comic/1"> &lt; </a>
         $PREV
         <img src="/img/icon/gnome.png" name="click to show art" alt="gnome icon" onclick="toggleShowArt()" class="gnomebutton">
         $NEXT
-        <a href="/"> &gt; </a>
     </nav>
     
     <img id="comic" src="$SRC" alt="$NAME"> <br>
     <b style="font-size: 1rem;">$NAME</b> <br> 
     <span style="font-size: 0.8rem;">$CAPTION</span> <br> <br>
-
-    <nav>
-        <a href="/comic/1"> &lt; </a>
-        $PREV
-        <img src="/img/icon/gnome.png" name="click to show art" alt="gnome icon" onclick="toggleShowArt()" class="gnomebutton">
-        $NEXT
-        <a href="/"> &gt; </a>
-    </nav>
-    <br>
     <div id="footer">
         <a href="/">latest</a>
         <a href="/comic/list">all</a>

@@ -66,15 +66,11 @@ def buildComicPages():
                 displayName += part[0].upper() + part[1:] + " "
             displayName = displayName.rstrip()
 
-            meta_html = """
-                <title> Thrifty Gnome: $NAME </title>
-                <link rel="canonical" href="https://puns.lukegrahamlandry.ca/comic/$NUMBER">
-            """.replace("$NAME", displayName).replace("$NUMBER", str(number))
-
-            full_html = template_html.replace("$META", meta_html) \
+            full_html = template_html \
                                     .replace("$SRC", "/{}/{}".format(info["source"], img_filename)) \
                                     .replace("$artSRC", "/{}/{}".format(info["secondary"], art_img_filename)) \
                                     .replace("$CAPTION", caption_text) \
+                                    .replace("$NUMBER", str(number)) \
                                     .replace("$NAME", displayName)
             list_html += '<a href="/{2}/{0}">{0}. {1} ({3})</a>\n'.format(number, displayName, info["target"], date_text)
             gallary_html += '<a href="/{3}/{0}"><img src="/{4}/{1}" title="{6}: {2} - {5}" alt="{2}(comic)"></a> \n'.format(number, img_filename, displayName, info["target"], info["source"], caption_text, date_text)

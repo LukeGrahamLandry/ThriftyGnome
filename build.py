@@ -25,8 +25,9 @@ def buildComicPages():
 
     info = CONFIG
     if True:
-        if not os.path.isdir(info["target"]):
-            os.mkdir(info["target"])
+        if os.path.isdir(info["target"]):
+            shutil.rmtree(info["target"])
+        os.mkdir(info["target"])
 
         with open(info["captions"], "r") as f:
             captions_file = f.readlines()
@@ -72,18 +73,18 @@ def buildComicPages():
                                     .replace("$CAPTION", caption_text) \
                                     .replace("$NUMBER", str(number)) \
                                     .replace("$NAME", displayName)
-            list_html += '<a href="/{2}/{0}">{0}. {1} ({3})</a>\n'.format(number, displayName, info["target"], date_text)
-            gallary_html += '<a href="/{3}/{0}"><img src="/{4}/{1}" title="{6}: {2} - {5}" alt="{2}(comic)"></a> \n'.format(number, img_filename, displayName, info["target"], info["source"], caption_text, date_text)
+            list_html += '<a href="/{0}">{0}. {1} ({2})</a>\n'.format(number, displayName, date_text)
+            gallary_html += '<a href="/{0}"><img src="/{3}/{1}" title="{5}: {2} - {4}" alt="{2}(comic)"></a> \n'.format(number, img_filename, displayName, info["source"], caption_text, date_text)
 
             if number == 1:
                 full_html = full_html.replace("$PREV", '<a href="#" class="dull">←</a>')
             else:
-                full_html = full_html.replace("$PREV", '<a href="/{}/{}">←</a>'.format(info["target"], number - 1))
+                full_html = full_html.replace("$PREV", '<a href="/{}">←</a>'.format(number - 1))
             
             if number == len(content_files):
                 full_html = full_html.replace("$NEXT", '<a href="#" class="dull">→</a>')
             else:
-                full_html = full_html.replace("$NEXT", '<a href="/{}/{}">→</a>'.format(info["target"], number + 1))                
+                full_html = full_html.replace("$NEXT", '<a href="/{}">→</a>'.format(number + 1))                
 
             target_path = info["target"] + "/" + str(number) + ".html"
             with open(target_path, "w") as f:
@@ -91,7 +92,6 @@ def buildComicPages():
 
             if number == len(content_files):
                 shutil.copy(target_path, info["target"] + "/index.html")
-                shutil.copy(target_path, "index.html")
             
             rss_body += rss_item_template\
                 .replace("$TITLE", displayName)\
@@ -100,6 +100,22 @@ def buildComicPages():
                 .replace("$IMAGE", img_filename)\
                 .replace("$CAPTION", caption_text)\
         
+        full_html_404 = template_html \
+                .replace("$CAPTION", "").replace("$PREV", "").replace("$NEXT", "") \
+                .replace("$SRC", "/img/icon/404.png") \
+                .replace("$NAME", "Not Found")
+        with open(info["target"] + "/404.html", "w") as f:
+            f.write(full_html_404)
+        
+        
+        shutil.copytree("img", info["target"] + "/img")
+        with open(info["target"] + "/_headers", "w") as f:
+            for it in ["/", "/list", "/gallery"]:
+                f.write(it + "\n    Cache-Control: no-store\n\n")
+        with open(info["target"] + "/_redirects", "w") as f:
+            f.write("/comic/gallary /gallery\n")  # i had this typo for 4 years, might as well not break the link
+            f.write("/comic/* /:splat\n")
+
         with open("template/feed.xml", "r") as f:
             rss_feed_template = f.read()
         rss = rss_feed_template\

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+<channel>
+<title>Thrifty Gnome</title>
+<link>https://puns.lukegrahamlandry.ca</link>
+<description>pun comic</description>
+<lastBuildDate>$BUILD_DATE</lastBuildDate>
+$ITEMS
+</channel>
+</rss>

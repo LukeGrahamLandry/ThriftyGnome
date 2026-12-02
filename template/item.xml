@@ -1,0 +1,9 @@
+<item>
+    <title>$TITLE</title>
+    <link>https://puns.lukegrahamlandry.ca/comic/$NUMBER</link>
+    <pubDate>$PUB_DATE</pubDate>
+    <description><![CDATA[
+        <img src="https://puns.lukegrahamlandry.ca/img/comic/$IMAGE"/>
+        <p>$CAPTION</p>
+    ]]></description>
+</item>

@@ -1,4 +1,6 @@
 import os, shutil
+import datetime
+from email.utils import format_datetime
 
 CONFIG = {
             "source": "img/comic",
@@ -8,6 +10,7 @@ CONFIG = {
             "captions": "data/captions.txt"
 }
 
+# TODO: will die if name/caption has <>
 def buildComicPages():
     def file_sorter(name):
         name = ".".join(name.split(".")[:-1])
@@ -29,10 +32,13 @@ def buildComicPages():
             captions_file = f.readlines()
         with open(info["date"], "r") as f:
             date_file = f.readlines()
-
+        with open("template/item.xml", "r") as f:
+            rss_item_template = f.read()
+        
         list_html = ""
         gallary_html = ""
-
+        
+        rss_body = "" 
         content_files = [f for f in os.listdir(info["source"]) if file_sorter(f) > 0]
         content_files.sort(key=file_sorter)
         art_content_files = {}
@@ -58,6 +64,7 @@ def buildComicPages():
             displayName = ""                           # The Thing
             for part in name.split("-")[1:]:
                 displayName += part[0].upper() + part[1:] + " "
+            displayName = displayName.rstrip()
 
             meta_html = """
                 <title> Thrifty Gnome: $NAME </title>
@@ -89,7 +96,22 @@ def buildComicPages():
             if number == len(content_files):
                 shutil.copy(target_path, info["target"] + "/index.html")
                 shutil.copy(target_path, "index.html")
+            
+            rss_body += rss_item_template\
+                .replace("$TITLE", displayName)\
+                .replace("$NUMBER", str(number))\
+                .replace("$PUB_DATE", format_datetime(datetime.datetime.strptime(date_text, "%Y-%m-%d")))\
+                .replace("$IMAGE", img_filename)\
+                .replace("$CAPTION", caption_text)\
         
+        with open("template/feed.xml", "r") as f:
+            rss_feed_template = f.read()
+        rss = rss_feed_template\
+            .replace("$BUILD_DATE", format_datetime(datetime.datetime.now()))\
+            .replace("$ITEMS", rss_body)\
+        
+        with open(info["target"] + "/feed.xml", "w") as f:
+            f.write(rss)
         with open("template/list.html", "r") as f:
             list_template_html = f.read()
         full_list = list_template_html.replace("$LIST", list_html)

@@ -1,6 +1,12 @@
 
 # 2026 v
 
+## (Dec 3)
+
+22: was a picture of paper. trace it digitally. 
+28: increase contrast in preview so background is actually white. must have been a picture of the screen.
+17: re-screenshot from pdf so not blurry
+
 ## (Dec 2)
 
 interestingly if you ask for a specific python version that isn't the default, 

@@ -36,8 +36,8 @@ def buildComicPages():
         with open("template/item.xml", "r") as f:
             rss_item_template = f.read()
         
-        list_html = ""
-        gallary_html = ""
+        list_html = []
+        gallery_html = []
         
         rss_body = "" 
         content_files = [f for f in os.listdir(info["source"]) if file_sorter(f) > 0]
@@ -56,9 +56,8 @@ def buildComicPages():
             caption_text = captions_file[number-1].rstrip() if number <= len(captions_file) else ""
             date_text = date_file[number-1].rstrip() if number <= len(date_file) else ""
 
-            art_img_filename = "$artSRC"
-            if number in art_content_files:
-                art_img_filename = art_content_files[number]
+            have_art = number in art_content_files
+            art_img_filename = art_content_files[number] if have_art else ""
             print(img_filename, art_img_filename)
             
             name = ".".join(img_filename.split(".")[:-1])  # 1-the-thing
@@ -68,13 +67,12 @@ def buildComicPages():
             displayName = displayName.rstrip()
 
             full_html = template_html \
-                                    .replace("$SRC", "/{}/{}".format(info["source"], img_filename)) \
-                                    .replace("$artSRC", "/{}/{}".format(info["secondary"], art_img_filename)) \
-                                    .replace("$CAPTION", caption_text) \
-                                    .replace("$NUMBER", str(number)) \
-                                    .replace("$NAME", displayName)
-            list_html += '<a href="/{0}">{0}. {1} ({2})</a>\n'.format(number, displayName, date_text)
-            gallary_html += '<a href="/{0}"><img src="/{3}/{1}" title="{5}: {2} - {4}" alt="{2}(comic)"></a> \n'.format(number, img_filename, displayName, info["source"], caption_text, date_text)
+                .replace("$NUMBER", str(number)) \
+                .replace("$NAME", displayName) \
+                .replace("$ART_VIS", "visible" if have_art else "hidden")
+            
+            list_html.append('<a href="/{0}">{0}. {1} ({2})</a>'.format(number, displayName, date_text))
+            gallery_html.append('<a href="/{0}"><img src="/{3}/{1}" title="{5}: {2} - {4}" alt="{2}(comic)"></a>'.format(number, img_filename, displayName, info["source"], caption_text, date_text))
 
             if number == 1:
                 full_html = full_html.replace("$PREV", '<a href="#" class="dull">←</a>')
@@ -86,9 +84,21 @@ def buildComicPages():
             else:
                 full_html = full_html.replace("$NEXT", '<a href="/{}">→</a>'.format(number + 1))                
 
+            full_html_comic = full_html \
+                .replace("$CAPTION", caption_text) \
+                .replace("$SRC", "/{}/{}".format(info["source"], img_filename)) \
+                .replace("$ART_URL", "/{}_art".format(str(number)))
             target_path = info["target"] + "/" + str(number) + ".html"
             with open(target_path, "w") as f:
-                f.write(full_html)
+                f.write(full_html_comic)
+            
+            if have_art:
+                full_html_art = full_html \
+                    .replace("$CAPTION", "art #{}".format(str(number))) \
+                    .replace("$SRC", "/{}/{}".format(info["secondary"], art_img_filename)) \
+                    .replace("$ART_URL", "/{}".format(str(number)))
+                with open(info["target"] + "/" + str(number) + "_art.html", "w") as f:
+                    f.write(full_html_art)
 
             if number == len(content_files):
                 shutil.copy(target_path, info["target"] + "/index.html")
@@ -124,16 +134,21 @@ def buildComicPages():
         
         with open(info["target"] + "/feed.xml", "w") as f:
             f.write(rss)
-        with open("template/list.html", "r") as f:
-            list_template_html = f.read()
-        full_list = list_template_html.replace("$LIST", list_html)
-        with open(info["target"] + "/list.html", "w") as f:
-            f.write(full_list)
-        with open("template/gallery.html", "r") as f:
-            gallary_template_html = f.read()
-        full_gallary = gallary_template_html.replace("$LIST", gallary_html)
-        with open(info["target"] + "/gallery.html", "w") as f:
-            f.write(full_gallary)
-
+        
+        for i in range(2):
+            items = list_html if i == 0 else gallery_html
+            name = "list" if i == 0 else "gallery"
+            with open("template/{}.html".format(name), "r") as f:
+                list_template_html = f.read()
+            for j in range(2):
+                this_rev = "" if j == 0 else "_rev"
+                full_list = list_template_html \
+                    .replace("$LIST", "\n".join(items)) \
+                    .replace("$OTHER_REV", "_rev" if j == 0 else "") \
+                    .replace("$THIS_REV", this_rev) \
+                
+                with open("{}/{}{}.html".format(info["target"], name, this_rev), "w") as f:
+                    f.write(full_list)
+                items.reverse()
 
 buildComicPages()

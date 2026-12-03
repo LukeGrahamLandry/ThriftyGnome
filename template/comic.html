@@ -39,6 +39,7 @@
 
         nav img {
             height: 2rem;
+            width: 2rem;
             vertical-align: middle;
             cursor: pointer;
         }
@@ -52,55 +53,18 @@
 <body>
     <nav>
         $PREV
-        <img src="/img/icon/gnome.png" name="click to show art" alt="gnome icon" onclick="toggleShowArt()" class="gnomebutton">
+        <a href="$ART_URL" style="visibility:$ART_VIS; border: none;padding:0;margin:0;"><img src="/img/icon/gnome.png" name="click to show art"></a>
         $NEXT
     </nav>
     
     <img id="comic" src="$SRC" alt="$NAME"> <br>
-    <b style="font-size: 1rem;">$NAME</b> <br> 
+    <b>$NAME</b> <br> 
     <span style="font-size: 0.8rem;">$CAPTION</span> <br> <br>
     <div id="footer">
+        <a href="/feed.xml">rss</a>
         <a href="/">latest</a>
         <a href="/list">all</a>
-        <a href="/feed.xml">rss</a>
         <a href="https://lukegrahamlandry.ca">author</a> 
     </div>
-    
-    <script>
-        let showingArt = false;
-        let comicSRC = "$SRC";
-        let artSRC = "$artSRC";
-        
-        if (artSRC.includes("$")) {
-            for (const it of document.getElementsByClassName("gnomebutton")) {
-                it.style.visibility = "hidden";
-            }
-        }
-
-        function toggleShowArt(){
-            showingArt = !showingArt;
-            let src = showingArt ? artSRC : comicSRC;
-            if (src.includes("$")) return;
-            document.getElementById("comic").src = src;
-            
-            for (let nav of document.getElementsByTagName("nav")) {
-                for (let it of nav.getElementsByTagName("img")) {
-                    it.style.filter = `invert(${showingArt ? 1 : 0 })`;
-                }
-            }
-        }
-
-        let shouldAutoToggle = new URLSearchParams(window.location.search).get("art");
-        if (shouldAutoToggle !== null && shouldAutoToggle !== "0" && shouldAutoToggle !== "false") {
-            toggleShowArt();
-
-            // nav links keep query
-            for (let nav of document.getElementsByTagName("nav")) {
-                for (let a of nav.getElementsByTagName("a")) {
-                    a.href = a.href + "?art=1";
-                }
-            }
-        }
-    </script>
 </body>
 </html>

@@ -7,16 +7,14 @@
     <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Thrifty Gnome">
 
     <style>
-        #footer a {
+        .links a {
             color: black;
-            margin: 10px;
+            margin: 15px;
         }
 
         #index {
             text-align: left;
             display: inline-block;
-            width: 100%;
-            max-width: 400px;
         }
 
         #index a {
@@ -28,11 +26,15 @@
     </style>
 </head>
 <body style="text-align: center;">
-    <a href="./gallery">show images</a><br>
+    <div class="links">
+        <a href="/gallery$THIS_REV">show images</a>
+        <a href="/list$OTHER_REV">reverse</a>
+    </div>
     <div id="index">
         $LIST
     </div>
-    <div id="footer">
+    <div class="links">
+        <a href="/feed.xml">rss</a>
         <a href="/">latest</a>
         <a href="https://lukegrahamlandry.ca">author</a> 
     </div>
